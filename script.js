@@ -19,16 +19,66 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
     
+    // Dropdown Menu Handler
+    const dropdownToggle = document.querySelectorAll('.dropdown-toggle');
+    
+    // Function to check if we're on mobile
+    function isMobile() {
+        return window.innerWidth <= 768;
+    }
+    
+    dropdownToggle.forEach(toggle => {
+        const dropdown = toggle.closest('.dropdown');
+        
+        toggle.addEventListener('click', function(e) {
+            if (isMobile()) {
+                // Mobile: toggle on click
+                e.preventDefault();
+                e.stopPropagation();
+                
+                // Close other dropdowns
+                document.querySelectorAll('.dropdown').forEach(d => {
+                    if (d !== dropdown) {
+                        d.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current dropdown
+                dropdown.classList.toggle('active');
+            } else {
+                // Desktop: prevent default link behavior (hover handles dropdown)
+                e.preventDefault();
+            }
+        });
+    });
+    
+    // Close dropdowns when clicking outside (mobile)
+    document.addEventListener('click', function(e) {
+        if (isMobile()) {
+            const clickedDropdown = e.target.closest('.dropdown');
+            if (!clickedDropdown) {
+                document.querySelectorAll('.dropdown').forEach(d => {
+                    d.classList.remove('active');
+                });
+            }
+        }
+    });
+    
+    // Handle window resize
+    window.addEventListener('resize', function() {
+        if (!isMobile()) {
+            // Reset dropdown states on desktop
+            document.querySelectorAll('.dropdown').forEach(d => {
+                d.classList.remove('active');
+            });
+        }
+    });
+    
     // Mobile Menu Toggle
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const navMenu = document.querySelector('.nav-menu');
     
     if (mobileMenuBtn && navMenu) {
-        // Function to check if we're on mobile
-        function isMobile() {
-            return window.innerWidth <= 768;
-        }
-        
         // Function to close menu with animation
         function closeMenuWithAnimation() {
             if (isMobile()) {
