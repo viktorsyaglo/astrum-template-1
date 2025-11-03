@@ -79,6 +79,14 @@ document.addEventListener('DOMContentLoaded', function() {
     const navMenu = document.querySelector('.nav-menu');
     
     if (mobileMenuBtn && navMenu) {
+        // Ensure menu is properly displayed on desktop on page load
+        if (!isMobile()) {
+            navMenu.style.display = '';
+            navMenu.style.opacity = '';
+            navMenu.style.transform = '';
+            navMenu.classList.remove('active');
+            mobileMenuBtn.classList.remove('active');
+        }
         // Function to close menu with animation
         function closeMenuWithAnimation() {
             if (isMobile()) {
@@ -131,11 +139,13 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Handle window resize
         window.addEventListener('resize', function() {
-            if (!isMobile() && navMenu.classList.contains('active')) {
-                // Reset styles for desktop
+            if (!isMobile()) {
+                // Reset all styles for desktop
                 navMenu.style.opacity = '';
                 navMenu.style.transform = '';
                 navMenu.style.display = '';
+                navMenu.classList.remove('active');
+                mobileMenuBtn.classList.remove('active');
             }
         });
     }
