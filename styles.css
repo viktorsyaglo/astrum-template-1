@@ -340,7 +340,7 @@ h1, h2, h3, h4, h5, h6 {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 5rem;
-    align-items: center;
+    align-items: start;
 }
 
 .hero-subtitle {
@@ -351,7 +351,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .hero-title {
-    font-size: 4rem;
+    font-size: 2rem;
     margin-bottom: 1.5rem;
     line-height: 1.1;
     font-weight: 400;
@@ -848,6 +848,10 @@ h1, h2, h3, h4, h5, h6 {
         grid-template-columns: 1fr;
         gap: 3rem;
     }
+    
+    .hero-image {
+        display: none;
+    }
 
     .specializations-grid,
     .blog-grid {
@@ -878,7 +882,7 @@ h1, h2, h3, h4, h5, h6 {
     }
 
     .hero-title {
-        font-size: 3rem;
+        font-size: 2rem;
     }
 
     .section-title {
