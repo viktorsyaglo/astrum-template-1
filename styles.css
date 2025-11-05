@@ -527,7 +527,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Testimonial Section */
 .testimonial {
-    padding: 6rem 0;
+    padding: 3rem 0;
     background: var(--primary-dark);
     color: var(--white);
 }
@@ -668,7 +668,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Blog Section */
 .blog {
-    padding: 1rem 0;
+    padding: 2rem 0;
     background: var(--white);
 }
 
